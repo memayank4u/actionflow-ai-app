@@ -1,0 +1,78 @@
+name: ActionFlow AI App CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze-test-build:
+    name: Format, Analyze, Test & Build (Web + Android)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.38.9"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check Dart formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Run Dart static analyzer
+        run: dart analyze --fatal-infos
+
+      - name: Run Flutter unit and widget tests
+        run: flutter test
+
+      - name: Build Flutter Web (Release)
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL || 'http://localhost:8000' }}
+        run: flutter build web --release --dart-define=API_BASE_URL="$API_BASE_URL"
+
+      - name: Build Android Debug APK
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL || 'http://localhost:8000' }}
+        run: flutter build apk --debug --dart-define=API_BASE_URL="$API_BASE_URL"
+
+      - name: Upload Web bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-web-build
+          path: build/web
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+
+  deploy-cloudflare-web:
+    name: Deploy Flutter Web to Cloudflare Workers
+    needs: analyze-test-build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download compiled Web bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: flutter-web-build
+          path: build/web
+
+      - name: Deploy to Cloudflare Workers Static Assets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

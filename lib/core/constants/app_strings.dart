@@ -1,0 +1,137 @@
+class AppStrings {
+  const AppStrings._();
+
+  static const String appName = 'ActionFlow AI';
+  static const String appTagline =
+      'From everyday information to completed actions.';
+
+  // Navigation
+  static const String navDashboard = 'Dashboard';
+  static const String navInbox = 'Smart Inbox';
+  static const String navApprovals = 'Approvals';
+  static const String navTasks = 'Tasks';
+  static const String navActivity = 'Activity';
+  static const String navSettings = 'Settings';
+
+  // Auth
+  static const String loginTitle = 'Welcome Back';
+  static const String loginSubtitle =
+      'Sign in to review suggestions and manage your actions.';
+  static const String registerTitle = 'Create Account';
+  static const String registerSubtitle =
+      'Start turning everyday notes into approved actions.';
+  static const String fullNameLabel = 'Full Name';
+  static const String emailLabel = 'Email Address';
+  static const String passwordLabel = 'Password';
+  static const String timezoneLabel = 'Timezone (IANA)';
+  static const String signInButton = 'Sign In';
+  static const String signUpButton = 'Create Account';
+  static const String goToRegister = 'New to ActionFlow? Create an account';
+  static const String goToLogin = 'Already have an account? Sign in';
+  static const String logoutButton = 'Sign Out';
+
+  // Validation
+  static const String requiredField = 'This field is required';
+  static const String invalidEmail = 'Enter a valid email address';
+  static const String passwordTooShort =
+      'Password must be at least 8 characters';
+
+  // Dashboard
+  static const String dashboardGreeting = 'Today\'s Action Overview';
+  static const String kpiTotalTasks = 'Total Tasks';
+  static const String kpiDueToday = 'Due Today';
+  static const String kpiUpcoming = 'Upcoming';
+  static const String kpiCompleted = 'Completed';
+  static const String quickPasteAction = 'Open Smart Inbox';
+  static const String pendingApprovalsBanner = 'Pending AI Suggestions';
+  static const String recentActivityTitle = 'Recent Agent Activity';
+  static const String dueRemindersTitle = 'Scheduled Reminders';
+
+  // Smart Inbox
+  static const String inboxTitle = 'Smart Inbox';
+  static const String inboxHint =
+      'Paste an email, WhatsApp message, meeting note, or reminder...\nExample: "Finish the homepage by Friday, send updated quotation to client and arrange a meeting for Monday."';
+  static const String inboxProcessButton = 'Process with ActionFlow';
+  static const String inboxProcessing =
+      'Analyzing message and checking dates...';
+  static const String inboxLoadSample = 'Try Sample Message';
+  static const String sampleMessage =
+      'Please finish the homepage by Friday, send the updated quotation to the client and arrange a meeting for Monday.';
+
+  // Approval Center
+  static const String approvalTitle = 'Approval Center';
+  static const String approvalEmptyTitle = 'All Caught Up';
+  static const String approvalEmptySubtitle =
+      'No pending AI suggestions right now. Paste text in Smart Inbox to extract new actions.';
+  static const String approveButton = 'Approve & Execute';
+  static const String editButton = 'Edit';
+  static const String rejectButton = 'Reject';
+  static const String saveApproveButton = 'Save & Approve';
+  static const String clarificationNeeded = 'Clarification Needed';
+  static const String confirmDeleteTitle = 'Confirm Destructive Action';
+  static const String confirmDeleteBody =
+      'This suggestion will delete a task. Are you sure you want to approve and execute it?';
+  static const String sourceSnippetLabel = 'Source Text';
+  static const String noDueDate = 'No deadline';
+  static const String confidenceLabel = 'Confidence';
+
+  // Task Management
+  static const String tasksTitle = 'Tasks';
+  static const String newTaskButton = 'New Task';
+  static const String taskTitleLabel = 'Task Title';
+  static const String taskDescriptionLabel = 'Description';
+  static const String priorityLabel = 'Priority';
+  static const String statusLabel = 'Status';
+  static const String dueDateLabel = 'Due Date';
+  static const String pickDateButton = 'Select Date';
+  static const String clearDateButton = 'Clear';
+  static const String saveButton = 'Save';
+  static const String cancelButton = 'Cancel';
+  static const String completeButton = 'Complete';
+  static const String deleteButton = 'Delete';
+  static const String searchTasksHint = 'Search tasks...';
+  static const String filterAll = 'All';
+  static const String filterPending = 'Pending';
+  static const String filterCompleted = 'Completed';
+  static const String filterToday = 'Today';
+  static const String tasksEmptyTitle = 'No Tasks Found';
+  static const String tasksEmptySubtitle =
+      'Create a task manually or extract tasks from Smart Inbox.';
+
+  // Priority & Status Labels
+  static const String priorityLow = 'Low';
+  static const String priorityMedium = 'Medium';
+  static const String priorityHigh = 'High';
+  static const String statusPending = 'Pending';
+  static const String statusInProgress = 'In Progress';
+  static const String statusCompleted = 'Completed';
+
+  // Agent Activity
+  static const String activityTitle = 'Agent Activity';
+  static const String activityEmptyTitle = 'No Agent Sessions Yet';
+  static const String activityEmptySubtitle =
+      'Submitted messages, extracted suggestions, and tool executions will appear here.';
+
+  // Reminders & Notifications
+  static const String noScheduledReminders = 'No scheduled reminders yet.';
+  static const String scheduleReminderTitle = 'Schedule Reminder';
+  static const String reminderSetButton = 'Set Reminder';
+  static const String reminderScheduledMsg = 'Reminder scheduled';
+  static const String webNotificationNote =
+      'Web browser notifications only fire while the browser is open and permission is granted.';
+  static const String enableBrowserNotifs = 'Enable Browser Notifications';
+
+  // Settings
+  static const String settingsTitle = 'Settings';
+  static const String darkModeLabel = 'Dark Theme';
+  static const String aiProviderLabel = 'Active AI Provider';
+  static const String apiBaseUrlLabel = 'Backend Endpoint';
+  static const String updateTimezoneButton = 'Save Profile';
+
+  // Generic States
+  static const String retryButton = 'Retry';
+  static const String loadingText = 'Loading...';
+  static const String unexpectedError =
+      'Something went wrong. Please try again.';
+  static const String sessionExpired = 'Session expired. Please sign in again.';
+}
