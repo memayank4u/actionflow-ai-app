@@ -552,6 +552,9 @@ void main() {
       expect(find.text(AppStrings.signInButton), findsWidgets);
       expect(find.text(AppStrings.landingGetStarted), findsOneWidget);
       expect(find.text('Finish the homepage'), findsOneWidget);
+      expect(find.text(AppStrings.landingCreatedBy), findsOneWidget);
+      expect(find.text(AppStrings.landingLinkedInLabel), findsOneWidget);
+      expect(find.text(AppStrings.landingGitHubProfileLabel), findsOneWidget);
 
       await tester.tap(find.text(AppStrings.approveButton).first);
       await tester.pumpAndSettle();

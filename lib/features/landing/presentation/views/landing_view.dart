@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/external_link.dart';
 import '../../../../core/widgets/priority_badge.dart';
 
 class _DemoSuggestion {
@@ -777,9 +778,46 @@ class _TechAndFooterSection extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xl),
         Text(
-          AppStrings.landingFooterRepos,
+          AppStrings.landingCreatedBy,
           textAlign: TextAlign.center,
-          style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+          style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          alignment: WrapAlignment.center,
+          children: [
+            ActionChip(
+              avatar: Icon(Icons.work_outline, size: 16, color: scheme.primary),
+              label: const Text(AppStrings.landingLinkedInLabel),
+              onPressed: () => openExternalUrl(AppStrings.landingLinkedInUrl),
+            ),
+            ActionChip(
+              avatar: Icon(Icons.code, size: 16, color: scheme.primary),
+              label: const Text(AppStrings.landingGitHubProfileLabel),
+              onPressed: () =>
+                  openExternalUrl(AppStrings.landingGitHubProfileUrl),
+            ),
+            ActionChip(
+              avatar: Icon(
+                Icons.phone_android_outlined,
+                size: 16,
+                color: scheme.onSurfaceVariant,
+              ),
+              label: const Text(AppStrings.landingAppRepoLabel),
+              onPressed: () => openExternalUrl(AppStrings.landingAppRepoUrl),
+            ),
+            ActionChip(
+              avatar: Icon(
+                Icons.dns_outlined,
+                size: 16,
+                color: scheme.onSurfaceVariant,
+              ),
+              label: const Text(AppStrings.landingApiRepoLabel),
+              onPressed: () => openExternalUrl(AppStrings.landingApiRepoUrl),
+            ),
+          ],
         ),
       ],
     );

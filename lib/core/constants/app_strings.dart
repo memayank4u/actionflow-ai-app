@@ -193,6 +193,16 @@ class AppStrings {
   static const String landingMetric3Lbl = 'Verified on Real Devices';
   static const String landingFooterCtaTitle =
       'Ready to turn raw notes into verified execution?';
-  static const String landingFooterRepos =
-      'Open Source: github.com/memayank4u/actionflow-ai-app  •  actionflow-ai-api';
+  static const String landingCreatedBy = 'Created by Mayank Patel';
+  static const String landingLinkedInLabel = 'LinkedIn';
+  static const String landingLinkedInUrl =
+      'https://www.linkedin.com/in/mayank-patel-756283108/';
+  static const String landingGitHubProfileLabel = 'GitHub • memayank4u';
+  static const String landingGitHubProfileUrl = 'https://github.com/memayank4u';
+  static const String landingAppRepoLabel = 'actionflow-ai-app';
+  static const String landingAppRepoUrl =
+      'https://github.com/memayank4u/actionflow-ai-app';
+  static const String landingApiRepoLabel = 'actionflow-ai-api';
+  static const String landingApiRepoUrl =
+      'https://github.com/memayank4u/actionflow-ai-api';
 }
