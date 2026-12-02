@@ -58,19 +58,35 @@ jobs:
   deploy-cloudflare-web:
     name: Deploy Flutter Web to Cloudflare Workers
     needs: analyze-test-build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != ''
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check Cloudflare secrets configured
+        id: cf_check
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping Cloudflare deploy: CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret is not set."
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.cf_check.outputs.enabled == 'true'
 
       - name: Download compiled Web bundle
+        if: steps.cf_check.outputs.enabled == 'true'
         uses: actions/download-artifact@v4
         with:
           name: flutter-web-build
           path: build/web
 
       - name: Deploy to Cloudflare Workers Static Assets
+        if: steps.cf_check.outputs.enabled == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
