@@ -134,4 +134,65 @@ class AppStrings {
   static const String unexpectedError =
       'Something went wrong. Please try again.';
   static const String sessionExpired = 'Session expired. Please sign in again.';
+  static const String backToOverview = 'Back to Overview';
+
+  // Web Landing Page
+  static const String landingBadge = 'HUMAN-IN-THE-LOOP AI PRODUCTIVITY';
+  static const String landingNavWorkflow = 'How It Works';
+  static const String landingNavFeatures = 'Features';
+  static const String landingNavStack = 'Architecture';
+  static const String landingGetStarted = 'Get Started';
+  static const String landingSignInWorkspace = 'Sign In to Workspace';
+  static const String landingTryPreview = 'Try Sample Preview';
+  static const String landingHeroTitle =
+      'Turn Messy Notes Into Approved Actions.';
+  static const String landingHeroSubtitle =
+      'Paste emails, WhatsApp threads, or meeting notes. ActionFlow AI extracts tasks, deadlines, and reminders—and waits for your approval before executing anything.';
+  static const String landingPreviewHeader = 'Interactive Smart Inbox Preview';
+  static const String landingPreviewNote =
+      'Please finish the homepage by Friday, send the updated quotation to the client and arrange a meeting for Monday.';
+  static const String landingPreviewHint =
+      'Interactive demo preview. Sign in to sync tasks across Web & Android.';
+  static const String landingPreviewReset = 'Reset Preview';
+  static const String landingWorkflowTitle =
+      'Safe 4-Step Human-in-the-Loop Pipeline';
+  static const String landingWorkflowSubtitle =
+      'AI handles parsing and scheduling speed while keeping you in full control of every mutation.';
+  static const String landingStep1Title = '01 • Smart Inbox';
+  static const String landingStep1Body =
+      'Drop any unstructured message, email snippet, or rough note in natural language.';
+  static const String landingStep2Title = '02 • Structured Parsing';
+  static const String landingStep2Body =
+      'Extracts discrete actions, relative dates, priority levels, and confidence scores.';
+  static const String landingStep3Title = '03 • Approval Center';
+  static const String landingStep3Body =
+      'Approve & execute, edit payloads inline, or reject cleanly before database writes.';
+  static const String landingStep4Title = '04 • Execute & Sync';
+  static const String landingStep4Body =
+      'Idempotent execution logs audit history and syncs live across Web and Android.';
+  static const String landingFeaturesTitle =
+      'Crafted for Modern Web & Mobile UX';
+  static const String landingFeatureM3Title = 'Material 3 Tonal UI';
+  static const String landingFeatureM3Body =
+      'Adaptive navigation rails on desktop Web, bottom bars and draggable sheets on mobile, and shimmer skeletons.';
+  static const String landingFeatureSafeTitle = 'Zero Blind AI Mutations';
+  static const String landingFeatureSafeBody =
+      'Explicit confirmation dialogs on destructive actions, per-user data isolation, and immutable execution logs.';
+  static const String landingFeatureSyncTitle = 'Optimistic State Updates';
+  static const String landingFeatureSyncBody =
+      'Instant checkbox completion and suggestion rejection with automatic rollback on network errors.';
+  static const String landingStackTitle =
+      'Production-Grade Engineering & Verification';
+  static const String landingStackSubtitle =
+      'Clean Architecture + MVVM on Flutter paired with FastAPI, SQLAlchemy 2.0, Alembic, and CI/CD.';
+  static const String landingMetric1Val = '65 / 65';
+  static const String landingMetric1Lbl = 'Backend Pytest Suite';
+  static const String landingMetric2Val = '7 / 7';
+  static const String landingMetric2Lbl = 'Flutter Tests + 0 Infos';
+  static const String landingMetric3Val = 'Web + Android';
+  static const String landingMetric3Lbl = 'Verified on Real Devices';
+  static const String landingFooterCtaTitle =
+      'Ready to turn raw notes into verified execution?';
+  static const String landingFooterRepos =
+      'Open Source: github.com/memayank4u/actionflow-ai-app  •  actionflow-ai-api';
 }

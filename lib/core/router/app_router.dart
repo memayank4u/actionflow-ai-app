@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +9,7 @@ import '../../features/authentication/presentation/viewmodels/auth_viewmodel.dar
 import '../../features/authentication/presentation/views/login_view.dart';
 import '../../features/authentication/presentation/views/register_view.dart';
 import '../../features/dashboard/presentation/views/dashboard_view.dart';
+import '../../features/landing/presentation/views/landing_view.dart';
 import '../../features/settings/presentation/views/settings_view.dart';
 import '../../features/smart_inbox/presentation/views/smart_inbox_view.dart';
 import '../../features/task_management/presentation/views/task_detail_view.dart';
@@ -28,23 +30,25 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 
   return GoRouter(
-    initialLocation: '/dashboard',
+    initialLocation: '/',
     refreshListenable: refreshNotifier,
     redirect: (context, state) {
       final authState = ref.read(authViewModelProvider);
       if (!authState.isInitialized) return '/splash';
       final loc = state.matchedLocation;
       final isAuthPage = loc == '/login' || loc == '/register';
+      final isLanding = kIsWeb && loc == '/';
 
       if (!authState.isAuthenticated) {
-        return isAuthPage ? null : '/login';
+        return (isAuthPage || isLanding) ? null : (kIsWeb ? '/' : '/login');
       }
-      if (isAuthPage || loc == '/splash') {
+      if (isAuthPage || loc == '/' || loc == '/splash') {
         return '/dashboard';
       }
       return null;
     },
     routes: [
+      GoRoute(path: '/', builder: (context, state) => const LandingView()),
       GoRoute(
         path: '/splash',
         builder: (context, state) => const BrandedSplashView(),

@@ -6,6 +6,7 @@ import 'package:actionflow_ai/features/approval_center/presentation/viewmodels/a
 import 'package:actionflow_ai/features/authentication/domain/entities/user_entity.dart';
 import 'package:actionflow_ai/features/authentication/domain/repositories/auth_repository.dart';
 import 'package:actionflow_ai/features/authentication/presentation/viewmodels/auth_viewmodel.dart';
+import 'package:actionflow_ai/features/landing/presentation/views/landing_view.dart';
 import 'package:actionflow_ai/features/smart_inbox/domain/entities/agent_entities.dart';
 import 'package:actionflow_ai/features/smart_inbox/domain/repositories/agent_repository.dart';
 import 'package:actionflow_ai/features/smart_inbox/presentation/viewmodels/smart_inbox_viewmodel.dart';
@@ -531,6 +532,38 @@ void main() {
         container.read(approvalCenterViewModelProvider).pendingSuggestionCount,
         0,
       );
+    },
+  );
+
+  testWidgets(
+    'LandingView renders responsive hero, interactive preview, and auth CTAs',
+    (tester) async {
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(1280, 900);
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(const MaterialApp(home: LandingView()));
+      await tester.pumpAndSettle();
+
+      expect(find.text(AppStrings.landingHeroTitle), findsOneWidget);
+      expect(find.text(AppStrings.signInButton), findsWidgets);
+      expect(find.text(AppStrings.landingGetStarted), findsOneWidget);
+      expect(find.text('Finish the homepage'), findsOneWidget);
+
+      await tester.tap(find.text(AppStrings.approveButton).first);
+      await tester.pumpAndSettle();
+      expect(find.text('Approved in preview'), findsOneWidget);
+
+      await tester.tap(find.text(AppStrings.landingPreviewReset));
+      await tester.pumpAndSettle();
+      expect(find.text('Approved in preview'), findsNothing);
+
+      tester.view.physicalSize = const Size(390, 844);
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.landingHeroTitle), findsOneWidget);
     },
   );
 }

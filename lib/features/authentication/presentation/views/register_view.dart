@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -162,6 +163,14 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
                         onPressed: () => context.go('/login'),
                         child: const Text(AppStrings.goToLogin),
                       ),
+                      if (kIsWeb) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        TextButton.icon(
+                          onPressed: () => context.go('/'),
+                          icon: const Icon(Icons.arrow_back, size: 16),
+                          label: const Text(AppStrings.backToOverview),
+                        ),
+                      ],
                     ],
                   ),
                 ),
