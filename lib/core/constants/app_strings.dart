@@ -50,7 +50,7 @@ class AppStrings {
   // Smart Inbox
   static const String inboxTitle = 'Smart Inbox';
   static const String inboxHint =
-      'Paste an email, WhatsApp message, meeting note, or reminder...\nExample: "Finish the homepage by Friday, send updated quotation to client and arrange a meeting for Monday."';
+      'Paste content from an email, WhatsApp message, meeting note, or reminder...\nExample: "Finish the homepage by Friday, send updated quotation to client and arrange a meeting for Monday."';
   static const String inboxProcessButton = 'Process with ActionFlow';
   static const String inboxProcessing =
       'Analyzing message and checking dates...';
@@ -147,7 +147,7 @@ class AppStrings {
   static const String landingHeroTitle =
       'Turn Messy Notes Into Approved Actions.';
   static const String landingHeroSubtitle =
-      'Paste emails, WhatsApp threads, or meeting notes. ActionFlow AI extracts tasks, deadlines, and reminders—and waits for your approval before executing anything.';
+      'Paste content from emails, WhatsApp messages, or meeting notes. ActionFlow AI extracts tasks, deadlines, and reminders—and waits for your approval before executing anything.';
   static const String landingPreviewHeader = 'Interactive Smart Inbox Preview';
   static const String landingPreviewNote =
       'Please finish the homepage by Friday, send the updated quotation to the client and arrange a meeting for Monday.';
@@ -160,7 +160,7 @@ class AppStrings {
       'AI handles parsing and scheduling speed while keeping you in full control of every mutation.';
   static const String landingStep1Title = '01 • Smart Inbox';
   static const String landingStep1Body =
-      'Drop any unstructured message, email snippet, or rough note in natural language.';
+      'Paste content from emails, WhatsApp messages, or meeting notes in plain language.';
   static const String landingStep2Title = '02 • Structured Parsing';
   static const String landingStep2Body =
       'Extracts discrete actions, relative dates, priority levels, and confidence scores.';
@@ -186,11 +186,11 @@ class AppStrings {
   static const String landingStackSubtitle =
       'Clean Architecture + MVVM on Flutter paired with FastAPI, SQLAlchemy 2.0, Alembic, and CI/CD.';
   static const String landingMetric1Val = '65 / 65';
-  static const String landingMetric1Lbl = 'Backend Pytest Suite';
-  static const String landingMetric2Val = '7 / 7';
-  static const String landingMetric2Lbl = 'Flutter Tests + 0 Infos';
-  static const String landingMetric3Val = 'Web + Android';
-  static const String landingMetric3Lbl = 'Verified on Real Devices';
+  static const String landingMetric1Lbl = 'Backend Pytest Cases (CI)';
+  static const String landingMetric2Val = '8 / 8';
+  static const String landingMetric2Lbl = 'Flutter Test Cases + 0 Infos';
+  static const String landingMetric3Val = 'Android & Web';
+  static const String landingMetric3Lbl = 'Verified Live (iOS target ready)';
   static const String landingFooterCtaTitle =
       'Ready to turn raw notes into verified execution?';
   static const String landingCreatedBy = 'Created by Mayank Patel';
