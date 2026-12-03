@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   analyze-test-build:
@@ -50,10 +54,15 @@ jobs:
             yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           fi
 
-      - name: Build Android Debug APK
+      - name: Build Android Release & Profile APKs
         env:
           API_BASE_URL: ${{ vars.API_BASE_URL || 'http://localhost:8000' }}
-        run: flutter build apk --debug --dart-define=API_BASE_URL="$API_BASE_URL"
+        run: |
+          flutter build apk --release --dart-define=API_BASE_URL="$API_BASE_URL"
+          flutter build apk --profile --dart-define=API_BASE_URL="$API_BASE_URL"
+          mkdir -p release-apks
+          cp build/app/outputs/flutter-apk/app-release.apk release-apks/actionflow-ai-release.apk
+          cp build/app/outputs/flutter-apk/app-profile.apk release-apks/actionflow-ai-profile.apk
 
       - name: Upload Web bundle artifact
         uses: actions/upload-artifact@v4
@@ -61,11 +70,61 @@ jobs:
           name: flutter-web-build
           path: build/web
 
-      - name: Upload Android APK artifact
+      - name: Upload Android APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: android-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: android-release-apks
+          path: release-apks
+
+  publish-android-release:
+    name: Publish Public Android APK Release
+    needs: analyze-test-build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Release & Profile APKs
+        uses: actions/download-artifact@v4
+        with:
+          name: android-release-apks
+          path: release-apks
+
+      - name: Publish rolling public GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f latest "$SHA"
+          git push -f origin refs/tags/latest
+
+          printf '%s\n' \
+            "Public Android APK builds from \`main\` (commit \`$SHA\`)." \
+            "" \
+            "### Direct Downloads" \
+            "- **\`actionflow-ai-release.apk\`** — Recommended Release APK for installing and testing on Android devices." \
+            "- **\`actionflow-ai-profile.apk\`** — Flutter \`--profile\` APK with profiling telemetry enabled." \
+            "" \
+            "> **Note:** Default backend URL is \`http://localhost:8000\` unless configured via the \`API_BASE_URL\` repository variable. Tap **Back to Overview** on the Login screen to explore the interactive Smart Inbox preview offline." \
+            > release_notes.md
+
+          if gh release view latest --repo "$REPO" >/dev/null 2>&1; then
+            gh release edit latest --repo "$REPO" \
+              --title "ActionFlow AI — Latest Android APK" \
+              --notes-file release_notes.md
+            gh release upload latest release-apks/*.apk --repo "$REPO" --clobber
+          else
+            gh release create latest release-apks/*.apk \
+              --repo "$REPO" \
+              --title "ActionFlow AI — Latest Android APK" \
+              --notes-file release_notes.md
+          fi
 
   deploy-cloudflare-web:
     name: Deploy Flutter Web to Cloudflare Workers

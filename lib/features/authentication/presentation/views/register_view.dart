@@ -163,14 +163,12 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
                         onPressed: () => context.go('/login'),
                         child: const Text(AppStrings.goToLogin),
                       ),
-                      if (kIsWeb) ...[
-                        const SizedBox(height: AppSpacing.xs),
-                        TextButton.icon(
-                          onPressed: () => context.go('/'),
-                          icon: const Icon(Icons.arrow_back, size: 16),
-                          label: const Text(AppStrings.backToOverview),
-                        ),
-                      ],
+                      const SizedBox(height: AppSpacing.xs),
+                      TextButton.icon(
+                        onPressed: () => context.go(kIsWeb ? '/' : '/overview'),
+                        icon: const Icon(Icons.arrow_back, size: 16),
+                        label: const Text(AppStrings.backToOverview),
+                      ),
                     ],
                   ),
                 ),

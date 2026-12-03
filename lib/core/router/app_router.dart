@@ -37,18 +37,22 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (!authState.isInitialized) return '/splash';
       final loc = state.matchedLocation;
       final isAuthPage = loc == '/login' || loc == '/register';
-      final isLanding = kIsWeb && loc == '/';
+      final isLanding = (kIsWeb && loc == '/') || loc == '/overview';
 
       if (!authState.isAuthenticated) {
         return (isAuthPage || isLanding) ? null : (kIsWeb ? '/' : '/login');
       }
-      if (isAuthPage || loc == '/' || loc == '/splash') {
+      if (isAuthPage || loc == '/' || loc == '/overview' || loc == '/splash') {
         return '/dashboard';
       }
       return null;
     },
     routes: [
       GoRoute(path: '/', builder: (context, state) => const LandingView()),
+      GoRoute(
+        path: '/overview',
+        builder: (context, state) => const LandingView(),
+      ),
       GoRoute(
         path: '/splash',
         builder: (context, state) => const BrandedSplashView(),

@@ -35,6 +35,15 @@ flutter test
 ```
 Runs **8 Flutter test cases** (`6` widget tests + `2` ViewModel unit tests) covering auth validation, Smart Inbox extraction & error handling, responsive NavigationBar/NavigationRail, shimmer skeletons, adaptive overlays, optimistic rollback, and LandingView.
 
+## Android APK Downloads (GitHub Releases)
+Every push to `main` automatically builds and publishes public Android APK binaries (no GitHub sign-in required):
+
+- **Release APK (Recommended for Android Devices):** https://github.com/memayank4u/actionflow-ai-app/releases/latest/download/actionflow-ai-release.apk
+- **Profile APK (Flutter Performance Telemetry Build):** https://github.com/memayank4u/actionflow-ai-app/releases/latest/download/actionflow-ai-profile.apk
+- **All Releases:** https://github.com/memayank4u/actionflow-ai-app/releases/latest
+
+> Tap **Back to Overview** on the Sign In screen inside the APK to explore the interactive Smart Inbox preview offline even without running a local backend.
+
 ## Free Cloudflare Web Deployment
 ```bash
 flutter build web --release --dart-define=API_BASE_URL=https://your-api-url.example.com
